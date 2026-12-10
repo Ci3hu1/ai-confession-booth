@@ -28,7 +28,14 @@ def main() -> None:
     # Gate checks, enforced locally before writing anything.
     assert isinstance(text, str) and text.strip(), "confession is empty"
     assert 1 <= len(text) <= 200, "confession must be 1-200 characters"
+    assert text == text.strip(), "confession must not start/end with whitespace"
+    assert all(ord(c) >= 32 for c in text), (
+        "confession must hold no control characters"
+    )
     assert text.count(".") == 1 and text.endswith("."), (
+        "confession must be exactly one sentence"
+    )
+    assert text.count("!") == 0 and text.count("?") == 0, (
         "confession must be exactly one sentence"
     )
     assert "\n" not in text, "confession must be a single line"
