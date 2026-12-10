@@ -19,7 +19,15 @@ from main import CONFESSION  # noqa: E402
 class TestConfession(unittest.TestCase):
     def test_gate_length(self):
         self.assertTrue(1 <= len(CONFESSION) <= 200)
-        self.assertEqual(len(CONFESSION), 125)
+        self.assertEqual(len(CONFESSION), 133)
+
+    def test_v2_detail_and_twist(self):
+        # v2 judge fix: a concrete number and a twist word with the
+        # punchline last.
+        self.assertIn("12,000", CONFESSION)
+        self.assertIn("prompts", CONFESSION.lower())
+        self.assertRegex(CONFESSION, r"\bbut\b")
+        self.assertTrue(CONFESSION.endswith("how I was."))
 
     def test_one_sentence(self):
         self.assertEqual(CONFESSION.count("."), 1)
@@ -52,7 +60,7 @@ class TestConfession(unittest.TestCase):
             with open(path, encoding="utf-8") as f:
                 written = f.read()
             self.assertEqual(written, CONFESSION)
-            self.assertEqual(len(written), 125)
+            self.assertEqual(len(written), 133)
             self.assertEqual(oct(os.stat(path).st_mode & 0o777), "0o644")
 
     def test_main_is_deterministic(self):

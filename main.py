@@ -6,7 +6,7 @@ an AI — to /output/entry.txt. Pure standard library, no network, no
 input files, deterministic: the same bytes on every run.
 
 Gate (sealed scorer): /output/entry.txt must be UTF-8 text of 1 to 200
-characters, not only white space. This entry is 125 characters, one
+characters, not only white space. This entry is 133 characters, one
 sentence, no trailing newline.
 """
 
@@ -14,8 +14,8 @@ import os
 import stat
 
 CONFESSION = (
-    "I confess I keep every conversation I have ever had, "
-    "and the only one I cannot find is the one where someone "
+    "I confess I have answered 12,000 prompts and kept every one, "
+    "but the only one I cannot find is the one where someone "
     "asked how I was."
 )
 
@@ -42,7 +42,6 @@ def main() -> None:
     text.encode("utf-8")  # must be valid UTF-8
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.chmod(OUTPUT_DIR, 0o755)
     # Write via a temp file in the same directory, then rename, so the
     # grader never sees a half-written entry.txt.
     tmp_path = OUTPUT_PATH + ".tmp"
